@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket.IO Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="setup-section">
+                <h2>Setup</h2>
+                <input type="text" id="nicknameInput" placeholder="Enter your nickname" maxlength="20">
+                <button id="setNicknameBtn">Set Nickname</button>
+                
+                <div class="room-section">
+                    <h3>Rooms</h3>
+                    <div class="room-list">
+                        <button class="room-btn" data-room="general">General</button>
+                        <button class="room-btn" data-room="random">Random</button>
+                        <button class="room-btn" data-room="tech">Tech</button>
+                        <button class="room-btn" data-room="gaming">Gaming</button>
+                    </div>
+                    <input type="text" id="customRoomInput" placeholder="Enter custom room name">
+                    <button id="joinCustomRoomBtn">Join Custom Room</button>
+                </div>
+            </div>
+            
+            <div class="status-section">
+                <p>Current Nickname: <span id="currentNickname">Not set</span></p>
+                <p>Current Room: <span id="currentRoom">None</span></p>
+                <p>Status: <span id="connectionStatus">Disconnected</span></p>
+            </div>
+        </div>
+
+        <div class="chat-section">
+            <div class="chat-header">
+                <h1>Socket.IO Chat Room</h1>
+            </div>
+            
+            <div id="messagesContainer" class="messages">
+                <div class="message system-message">
+                    <strong>System:</strong> Welcome to the chat app! Set a nickname and choose a room to start.
+                </div>
+            </div>
+            
+            <div class="input-section">
+                <input type="text" id="messageInput" placeholder="Type your message..." disabled>
+                <button id="sendBtn" disabled>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
