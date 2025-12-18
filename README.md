@@ -22,6 +22,19 @@ Setup:
 5. Set host to 0.0.0.0:3000
 6. Tested docker compose up --watch
 
+Commands Used in Setup:
+docker init
+docker compose build
+docker compose up --watch
+docker compose down
+docker compose logs app
+docker compose logs mysql
+docker ps
+docker ps -a
+docker stop <container_id>
+docker rm <container_id>
+docker system prune
+
 Services:
 
 App: localhost:3000
